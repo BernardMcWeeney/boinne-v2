@@ -1,0 +1,23 @@
+---
+import { sanitizeHref } from "emdash";
+interface Item {
+	label: string;
+	url?: string | null;
+	target?: string | null;
+	children?: Item[];
+}
+interface Props { items: Item[]; currentPath?: string }
+const { items, currentPath } = Astro.props;
+---
+<ul>
+	{items.map((item) => {
+		const href = sanitizeHref(item.url || "");
+		if (!href) return null;
+		const exact = currentPath?.replace(/\/$/, "") === href.replace(/\/$/, "");
+		const active = exact || (href !== "/" && href.startsWith("/") && currentPath?.startsWith(href));
+		return <li>
+			<a href={href} target={item.target ?? undefined} rel={item.target === "_blank" ? "noopener noreferrer" : undefined} aria-current={exact ? "page" : undefined} class:list={{ active }}>{item.label}</a>
+			{item.children?.length ? <Astro.self items={item.children} {currentPath} /> : null}
+		</li>;
+	})}
+</ul>

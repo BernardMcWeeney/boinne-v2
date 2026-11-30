@@ -1,0 +1,18 @@
+---
+import type { ContentEntry } from "emdash";
+import type { Era } from "../../emdash-env";
+import { entryPath } from "../utils/site";
+interface Props { entries: ContentEntry<Era>[] }
+const { entries } = Astro.props;
+---
+<ol class="timeline">
+	{entries.map(({ id, data }) => (
+		<li>
+			<a href={entryPath("eras", id)}>
+				{data.span && <p class="eyebrow">{data.span}</p>}
+				<h3>{data.title}</h3>
+				{data.excerpt && <p class="timeline-description">{data.excerpt}</p>}
+			</a>
+		</li>
+	))}
+</ol>

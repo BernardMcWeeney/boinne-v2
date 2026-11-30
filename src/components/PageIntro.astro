@@ -1,0 +1,13 @@
+---
+import type { ContentEntry } from "emdash";
+import type { Page } from "../../emdash-env";
+interface Props { page?: ContentEntry<Page> | null; title: string; description?: string }
+const { page, title, description } = Astro.props;
+---
+<header class="page-intro dark">
+	<div class="wrap">
+		{page?.data.eyebrow && <p class="eyebrow" {...page.edit.eyebrow}>{page.data.eyebrow}</p>}
+		<h1 {...page?.edit.title}>{page?.data.title || title}</h1>
+		{(page?.data.excerpt || description) && <p class="intro-lede" {...page?.edit.excerpt}>{page?.data.excerpt || description}</p>}
+	</div>
+</header>

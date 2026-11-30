@@ -1,0 +1,34 @@
+---
+import type { MediaValue } from "emdash";
+import { Image } from "emdash/ui";
+import type { Photo } from "../utils/photos";
+
+interface Props {
+	image?: MediaValue | null;
+	fallback?: Photo;
+	priority?: boolean;
+	sizes?: string;
+	decorative?: boolean;
+}
+
+const { image, fallback, priority = false, sizes = "(max-width: 650px) 100vw, 50vw", decorative } = Astro.props;
+const loading = priority ? "eager" : "lazy";
+const alt = decorative ? "" : undefined;
+const srcset = fallback && fallback.width > 480
+	? `/images/${fallback.file}-480.webp 480w, /images/${fallback.file}.webp ${fallback.width}w${fallback.largeWidth ? `, /images/${fallback.file}-${fallback.largeWidth}.webp ${fallback.largeWidth}w` : ""}`
+	: undefined;
+---
+{image?.src ? (
+	<Image image={image} {alt} {loading} fetchpriority={priority ? "high" : "auto"} {sizes} />
+) : fallback ? (
+	<img
+		src={`/images/${fallback.file}.webp`}
+		{srcset}
+		{sizes}
+		{loading}
+		fetchpriority={priority ? "high" : "auto"}
+		decoding="async"
+		alt={alt ?? fallback.alt}
+		style={`object-position:${fallback.position}`}
+	/>
+) : null}

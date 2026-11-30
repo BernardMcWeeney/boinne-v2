@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/PageIntro.astro";
+
+const title = "Photography credits";
+const description = "Sources and licences for the photographs used throughout Bóinne.";
+const commons = "https://commons.wikimedia.org/wiki/File:";
+const cc40 = { label: "CC BY-SA 4.0", href: "https://creativecommons.org/licenses/by-sa/4.0/" };
+const cc20 = { label: "CC BY-SA 2.0", href: "https://creativecommons.org/licenses/by-sa/2.0/" };
+const photos = [
+	{ title: "Valley of the river Boyne", author: "Jule_Berlin", file: "Valley_of_the_river_Boyne.jpg", licence: { label: "CC BY 2.0", href: "https://creativecommons.org/licenses/by/2.0/" } },
+	{ title: "Newgrange circular mound", author: "Jal74", file: "Newgrange_circular_mound.jpg", licence: cc40 },
+	{ title: "Knowth from the southeast", author: "Rob Hurson", file: "Knowth_from_the_southeast.jpg", licence: cc40 },
+	{ title: "Entrance to South Passage Dowth Megalithic Tomb", author: "jai", file: "Entrance_to_South_Passage_Dowth_Megalithic_Tomb_-_geograph.org.uk_-_491364.jpg", licence: cc20 },
+	{ title: "Slane Castle", author: "Amrita", file: "Slane_Castle.jpg", licence: { label: "Public domain" } },
+	{ title: "River Boyne at Slane Bridge", author: "Jonathan Billinger", file: "River_Boyne_at_Slane_Bridge_-_geograph.org.uk_-_455601.jpg", licence: cc20 },
+	{ title: "Knowth kerbstones", author: "Rob Hurson", file: "Knowth_kerbstones.jpg", licence: cc40 },
+];
+---
+<Base {title} {description}>
+	<PageIntro {title} {description} />
+	<section class="section reading-width prose">
+		<p>Photographs have been resized for the web. Some are cropped or colour adjusted in the layout.</p>
+		<ul>{photos.map(({ title, author, file, licence }) => <li>
+			{author}. <a href={commons + file}>{title}</a>. {"href" in licence ? <a href={licence.href}>{licence.label}</a> : licence.label}.
+		</li>)}</ul>
+	</section>
+</Base>

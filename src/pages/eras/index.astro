@@ -1,0 +1,19 @@
+---
+import { getEmDashEntry } from "emdash";
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Timeline from "../../components/Timeline.astro";
+import { allEntries, compareChronology, entryMetadata, productionOrigin } from "../../utils/site";
+
+const [{ entry: page }, entries] = await Promise.all([getEmDashEntry("pages", "eras"), allEntries("eras")]);
+const title = "Boyne Valley timeline";
+const description = "The Boyne Valley through five historical eras, from Neolithic passage tombs to early modern estates.";
+const metadata = page ? entryMetadata(page, "pages", Astro.site?.origin ?? productionOrigin) : { title, description };
+---
+<Base {...metadata}>
+	<PageIntro {page} {title} {description} />
+	<section class="section wrap timeline-grid">
+		<h2>Timeline of the valley</h2>
+		<Timeline entries={entries.sort(compareChronology)} />
+	</section>
+</Base>

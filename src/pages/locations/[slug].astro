@@ -1,0 +1,40 @@
+---
+import { decodeSlug, getEmDashEntry, sanitizeHref } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import EntryHeader from "../../components/EntryHeader.astro";
+import { fallbackPhoto } from "../../utils/photos";
+import { entryMetadata, entryPath, productionOrigin } from "../../utils/site";
+
+const { entry, cacheHint } = await getEmDashEntry("locations", decodeSlug(Astro.params.slug) ?? "", {
+	references: { periods: true },
+});
+if (!entry) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const { data, edit } = entry;
+const fallback = fallbackPhoto(entry.id);
+const origin = Astro.site?.origin ?? productionOrigin;
+const metadata = entryMetadata(entry, "locations", origin, data.featured_image?.src || (fallback ? `/images/${fallback.file}.webp` : undefined));
+const crumbs = [{ href: "/", label: "Home" }, { href: "/locations/", label: "Locations" }];
+const periods = entry.references?.periods.entries ?? [];
+const visit = sanitizeHref(data.visit_url || "");
+const mapLink = data.latitude != null && data.longitude != null ? `/map/?place=${encodeURIComponent(entry.id)}` : undefined;
+---
+<Base {...metadata} {crumbs}>
+	<EntryHeader {entry} {crumbs} {fallback}>
+		{(data.kind || Astro.locals.user) && <p class="eyebrow" {...edit.kind}>{data.kind}</p>}
+	</EntryHeader>
+	<div class="section wrap article-grid">
+		<article class="prose"><PortableText value={data.content} /></article>
+		<aside class="facts" aria-label="Location details">
+			<h2>Location details</h2>
+			{(data.county || Astro.locals.user) && <p {...edit.county}>{data.county}</p>}
+			{periods.length > 0 && <>
+				<h3>Historical eras</h3>
+				<ul>{periods.map((era) => <li><a href={entryPath("eras", era.id)}>{era.data.title}</a></li>)}</ul>
+			</>}
+			{mapLink && <a class="text-link" href={mapLink}>Find on the map</a>}
+			{visit && <a class="button button-ink" href={visit}>Official visitor information</a>}
+		</aside>
+	</div>
+</Base>

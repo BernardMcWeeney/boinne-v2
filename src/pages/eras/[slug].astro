@@ -1,0 +1,25 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import EntryHeader from "../../components/EntryHeader.astro";
+import { fallbackPhoto } from "../../utils/photos";
+import { entryMetadata, productionOrigin } from "../../utils/site";
+
+const { entry, cacheHint } = await getEmDashEntry("eras", decodeSlug(Astro.params.slug) ?? "");
+if (!entry) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const { data, edit } = entry;
+const fallback = fallbackPhoto(entry.id);
+const metadata = entryMetadata(entry, "eras", Astro.site?.origin ?? productionOrigin, data.featured_image?.src || (fallback ? `/images/${fallback.file}.webp` : undefined));
+const crumbs = [{ href: "/", label: "Home" }, { href: "/eras/", label: "Eras" }];
+---
+<Base {...metadata} {crumbs}>
+	<EntryHeader {entry} {crumbs} {fallback}>
+		{(data.span || Astro.locals.user) && <p class="eyebrow" {...edit.span}>{data.span}</p>}
+	</EntryHeader>
+	<article class="section reading-width prose">
+		<PortableText value={data.content} />
+		<a class="text-link" href="/eras/">View the full timeline</a>
+	</article>
+</Base>

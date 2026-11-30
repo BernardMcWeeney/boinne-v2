@@ -1,0 +1,112 @@
+---
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import Menu from "../components/Menu.astro";
+import { siteName, siteDescription, productionOrigin } from "../utils/site";
+import "../styles/global.css";
+
+interface Crumb { label: string; href: string }
+interface Props {
+	title: string;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	robots?: string | null;
+	content?: { collection: string; id: string; slug?: string | null };
+	pageType?: "website" | "article";
+	publishedTime?: string;
+	modifiedTime?: string;
+	crumbs?: Crumb[];
+}
+
+const { title, description, image, canonical, robots, content, pageType = "website", publishedTime, modifiedTime, crumbs } = Astro.props;
+const [settings, primary, footer] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("primary"),
+	getMenuWithCacheHint("footer"),
+]);
+if (Astro.cache?.enabled) {
+	for (const result of [settings, primary, footer]) Astro.cache.set(result.cacheHint);
+}
+const name = settings.data?.title || siteName;
+const tagline = settings.data?.tagline ?? siteDescription;
+const origin = Astro.site?.origin ?? productionOrigin;
+const defaultPath = Astro.url.pathname === "/" ? "/" : `${Astro.url.pathname.replace(/\/$/, "")}/`;
+const canonicalUrl = canonical || new URL(defaultPath, origin).href;
+const shareImage = image ? new URL(image, origin).href : new URL("/images/boinne-social.jpg", origin).href;
+const fullTitle = `${title} ${settings.data?.seo?.titleSeparator || "—"} ${name}`;
+const navItems = primary.data?.items ?? [
+	{ label: "Locations", url: "/locations/" },
+	{ label: "Eras", url: "/eras/" },
+	{ label: "Journal", url: "/notes/" },
+	{ label: "Map", url: "/map/" },
+];
+const footerItems = footer.data?.items ?? [{ label: "Contact", url: "/contact/" }];
+const context = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType,
+	title: fullTitle,
+	pageTitle: title,
+	description: description || tagline,
+	canonical: canonicalUrl,
+	image: shareImage,
+	content,
+	seo: { ogImage: shareImage, robots },
+	articleMeta: pageType === "article" ? { publishedTime, modifiedTime } : undefined,
+	siteName: name,
+});
+const breadcrumbSchema = crumbs && {
+	"@context": "https://schema.org",
+	"@type": "BreadcrumbList",
+	itemListElement: [...crumbs, { label: title, href: canonicalUrl }].map((crumb, i) => ({
+		"@type": "ListItem", position: i + 1, name: crumb.label, item: new URL(crumb.href, origin).href,
+	})),
+};
+const jsonLd = breadcrumbSchema ? JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") : undefined;
+---
+<!doctype html>
+<html lang="en-IE">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<EmDashHead page={context} />
+		<meta property="og:locale" content="en_IE" />
+		<link rel="icon" href="/favicon.png" type="image/png" />
+		<link rel="preload" as="font" href="/fonts/instrument-serif-normal.woff2" type="font/woff2" crossorigin />
+		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+	</head>
+	<body>
+		<EmDashBodyStart page={context} />
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label={`${name} home`}>
+					{settings.data?.logo?.url ? <img src={settings.data.logo.url} width="94" height="38" alt={name} /> : <><span class="spiral" aria-hidden="true"></span>{name}</>}
+				</a>
+				<nav class="header-nav" aria-label="Main navigation"><Menu items={navItems} currentPath={defaultPath} /></nav>
+				<a class="header-contact" href="/contact/" aria-current={defaultPath === "/contact/" ? "page" : undefined}>Get in touch</a>
+				<details class="mobile-menu">
+					<summary>Menu</summary>
+					<nav aria-label="Mobile navigation">
+						<Menu items={[...navItems, { label: "Get in touch", url: "/contact/" }]} currentPath={defaultPath} />
+					</nav>
+				</details>
+			</div>
+		</header>
+		<main id="main-content"><slot /></main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<div class="footer-brand">
+					<a class="wordmark" href="/"><span class="spiral" aria-hidden="true"></span>{name}</a>
+					{tagline && <p>{tagline}</p>}
+				</div>
+				<nav aria-label="Explore Bóinne"><p class="eyebrow">Explore</p><Menu items={navItems} /></nav>
+				<nav aria-label="About Bóinne"><p class="eyebrow">Bóinne</p><Menu items={footerItems} /></nav>
+			</div>
+		</footer>
+		<EmDashBodyEnd page={context} />
+	</body>
+</html>

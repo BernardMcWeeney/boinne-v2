@@ -1,0 +1,1853 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Bóinne",
+		"description": "An independent field atlas of the Boyne Valley"
+	},
+	"settings": {
+		"title": "Bóinne",
+		"tagline": "An independent field atlas of the Boyne Valley, County Meath.",
+		"timezone": "Europe/Dublin",
+		"seo": {
+			"titleSeparator": "—"
+		}
+	},
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/{slug}/",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Introduction",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "eyebrow",
+					"label": "Label above title",
+					"type": "string"
+				},
+				{
+					"slug": "emphasis",
+					"label": "Second line of home headline",
+					"type": "string"
+				},
+				{
+					"slug": "featured_image",
+					"label": "Photograph",
+					"type": "image"
+				},
+				{
+					"slug": "image_caption",
+					"label": "Photograph caption",
+					"type": "string"
+				},
+				{
+					"slug": "locations_heading",
+					"label": "Home locations heading",
+					"type": "string"
+				},
+				{
+					"slug": "eras_heading",
+					"label": "Home eras heading",
+					"type": "string"
+				},
+				{
+					"slug": "journal_heading",
+					"label": "Home journal heading",
+					"type": "string"
+				},
+				{
+					"slug": "content",
+					"label": "Body",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "eras",
+			"label": "Eras",
+			"labelSingular": "Era",
+			"urlPattern": "/eras/{slug}/",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Introduction",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "span",
+					"label": "Date range",
+					"type": "string"
+				},
+				{
+					"slug": "chronology",
+					"label": "Timeline position",
+					"type": "integer"
+				},
+				{
+					"slug": "featured_image",
+					"label": "Photograph",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Body",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "locations",
+			"label": "Locations",
+			"labelSingular": "Location",
+			"urlPattern": "/locations/{slug}/",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Introduction",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "kind",
+					"label": "Site type",
+					"type": "string"
+				},
+				{
+					"slug": "county",
+					"label": "County",
+					"type": "string"
+				},
+				{
+					"slug": "latitude",
+					"label": "Latitude",
+					"type": "number",
+					"validation": {
+						"min": -90,
+						"max": 90
+					}
+				},
+				{
+					"slug": "longitude",
+					"label": "Longitude",
+					"type": "number",
+					"validation": {
+						"min": -180,
+						"max": 180
+					}
+				},
+				{
+					"slug": "position",
+					"label": "Index position",
+					"type": "integer"
+				},
+				{
+					"slug": "visit_url",
+					"label": "Official visitor information",
+					"type": "url"
+				},
+				{
+					"slug": "featured_image",
+					"label": "Photograph",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Body",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "periods",
+					"label": "Historical eras",
+					"type": "reference",
+					"validation": {
+						"relation": "location_eras"
+					}
+				}
+			]
+		},
+		{
+			"slug": "notes",
+			"label": "Journal",
+			"labelSingular": "Journal entry",
+			"urlPattern": "/notes/{slug}/",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Introduction",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "entry_date",
+					"label": "Journal date",
+					"type": "string",
+					"validation": {
+						"pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+					}
+				},
+				{
+					"slug": "kind",
+					"label": "Subject",
+					"type": "string"
+				},
+				{
+					"slug": "featured_image",
+					"label": "Photograph",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Body",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "place",
+					"label": "Location",
+					"type": "reference",
+					"validation": {
+						"relation": "note_location"
+					}
+				},
+				{
+					"slug": "periods",
+					"label": "Historical eras",
+					"type": "reference",
+					"validation": {
+						"relation": "note_eras"
+					}
+				}
+			]
+		}
+	],
+	"relations": [
+		{
+			"slug": "location_eras",
+			"parentCollection": "locations",
+			"childCollection": "eras",
+			"parentLabel": "Locations",
+			"childLabel": "Historical eras"
+		},
+		{
+			"slug": "note_eras",
+			"parentCollection": "notes",
+			"childCollection": "eras",
+			"parentLabel": "Field notes",
+			"childLabel": "Historical eras"
+		},
+		{
+			"slug": "note_location",
+			"parentCollection": "notes",
+			"childCollection": "locations",
+			"parentLabel": "Field notes",
+			"childLabel": "Location",
+			"maxChildrenPerParent": 1
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Explore",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Locations",
+					"url": "/locations/"
+				},
+				{
+					"type": "custom",
+					"label": "Eras",
+					"url": "/eras/"
+				},
+				{
+					"type": "custom",
+					"label": "Journal",
+					"url": "/notes/"
+				},
+				{
+					"type": "custom",
+					"label": "Map",
+					"url": "/map/"
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "About",
+			"items": [
+				{
+					"type": "custom",
+					"label": "About Bóinne",
+					"url": "/about/"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact/"
+				},
+				{
+					"type": "custom",
+					"label": "Photography",
+					"url": "/credits/"
+				},
+				{
+					"type": "custom",
+					"label": "Privacy",
+					"url": "/privacy/"
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "topic",
+			"label": "Topics",
+			"labelSingular": "Topic",
+			"hierarchical": false,
+			"collections": [
+				"locations"
+			],
+			"terms": [
+				{
+					"slug": "battle-of-the-boyne-context",
+					"label": "Battle of the boyne context"
+				},
+				{
+					"slug": "carvings",
+					"label": "Carvings"
+				},
+				{
+					"slug": "castle",
+					"label": "Castle"
+				},
+				{
+					"slug": "estate",
+					"label": "Estate"
+				},
+				{
+					"slug": "folklore",
+					"label": "Folklore"
+				},
+				{
+					"slug": "horizon",
+					"label": "Horizon"
+				},
+				{
+					"slug": "passage-tomb",
+					"label": "Passage tomb"
+				},
+				{
+					"slug": "ritual-landscape",
+					"label": "Ritual landscape"
+				},
+				{
+					"slug": "settlement",
+					"label": "Settlement"
+				},
+				{
+					"slug": "winter-solstice",
+					"label": "Winter solstice"
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "pages-home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "The Boyne Valley,",
+					"excerpt": "From Neolithic passage tombs to riverside castles, follow five thousand years of history through the landscape of County Meath.",
+					"eyebrow": "An independent atlas of the Boyne Valley",
+					"emphasis": "through time.",
+					"image_caption": "Newgrange, Brú na Bóinne",
+					"locations_heading": "The places that remain.",
+					"eras_heading": "Through the ages.",
+					"journal_heading": "From the field journal."
+				}
+			},
+			{
+				"id": "pages-locations",
+				"slug": "locations",
+				"status": "published",
+				"data": {
+					"title": "Explore the locations",
+					"excerpt": "Passage tombs, carved stones and a castle. Explore the places that tell the story of the Boyne Valley.",
+					"eyebrow": "The atlas"
+				}
+			},
+			{
+				"id": "pages-eras",
+				"slug": "eras",
+				"status": "published",
+				"data": {
+					"title": "Through the ages",
+					"excerpt": "Trace the Boyne Valley from its Neolithic passage tombs to the country estates that rose above the river.",
+					"eyebrow": "Chronology"
+				}
+			},
+			{
+				"id": "pages-notes",
+				"slug": "notes",
+				"status": "published",
+				"data": {
+					"title": "Field journal",
+					"excerpt": "Observations on ancient monuments, river crossings and the landscape that ties them together.",
+					"eyebrow": "Notes from the valley"
+				}
+			},
+			{
+				"id": "pages-map",
+				"slug": "map",
+				"status": "published",
+				"data": {
+					"title": "Map of the Boyne Valley",
+					"excerpt": "Find the monuments of Brú na Bóinne and follow the river west to Slane Castle.",
+					"eyebrow": "The atlas"
+				}
+			},
+			{
+				"id": "pages-contact",
+				"slug": "contact",
+				"status": "published",
+				"data": {
+					"title": "Get in touch",
+					"excerpt": "Have a correction, a source worth reading or a story about the valley? I’d like to hear from you.",
+					"eyebrow": "Correspondence"
+				}
+			},
+			{
+				"id": "pages-about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About Bóinne",
+					"excerpt": "An independent field atlas of the places, people and periods that have shaped the Boyne Valley.",
+					"eyebrow": "The project",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Bóinne brings together place guides, a timeline and field notes about the Boyne Valley in County Meath. It follows the river as a way to see how prehistoric monuments, medieval settlements and later estates fit into the same landscape.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "For admission and opening times, follow the official visitor links on the location pages.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "Have a correction or a useful source? Use the contact form to get in touch.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "pages-privacy",
+				"slug": "privacy",
+				"status": "published",
+				"data": {
+					"title": "Privacy",
+					"excerpt": "How Bóinne handles information you share through the contact form.",
+					"eyebrow": "The project",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "When you send a message, your name, email address and message are delivered through Cloudflare Email Service to the site’s contact inbox. They are used to respond to your enquiry and follow up on corrections or contributions. Please avoid including sensitive personal information.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "Cloudflare processes requests to deliver and protect the site. On the map page, your browser requests map tiles from OpenStreetMap.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "Use the contact form to ask about the information you have shared.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"eras": [
+			{
+				"id": "eras-neolithic",
+				"slug": "neolithic",
+				"status": "published",
+				"data": {
+					"title": "Neolithic Ritual Landscape",
+					"excerpt": "The great passage tomb phase when the Boyne Valley became a ceremonial landscape of architecture, astronomy, and memory.",
+					"span": "c. 4000 BCE – 2500 BCE",
+					"chronology": 1,
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "The Boyne Valley monuments are not isolated objects. They are part of a designed landscape where sightlines, mound placement, and river movement all reinforce ritual use.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "eras-bronze-age",
+				"slug": "bronze-age",
+				"status": "published",
+				"data": {
+					"title": "Bronze Age Transformations",
+					"excerpt": "Reuse of older ceremonial ground, changing burial practices, and a more dispersed settlement pattern across the valley.",
+					"span": "c. 2500 BCE – 800 BCE",
+					"chronology": 2,
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Bronze Age traces in the valley often appear as overlays on older sacred spaces. Mapping those overlays can show how communities reused inherited monuments.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "eras-early-medieval",
+				"slug": "early-medieval",
+				"status": "published",
+				"data": {
+					"title": "Early Medieval Kingdoms",
+					"excerpt": "Christian settlements, monastic influence, and the emergence of regional powers around the river corridors.",
+					"span": "c. 400 CE – 1100 CE",
+					"chronology": 3,
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "In this era, the river is a connector between ecclesiastical centres, routeways, and defensive points. Sites that began in prehistory gained new stories and identities.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "eras-norman-medieval",
+				"slug": "norman-medieval",
+				"status": "published",
+				"data": {
+					"title": "Norman and Later Medieval",
+					"excerpt": "Castle building, fortified estates, and a stronger written record of how the Boyne Valley was controlled and administered.",
+					"span": "c. 1169 CE – 1500 CE",
+					"chronology": 4,
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Fortification, ownership, and roads become central themes. Linking ruins and standing structures across this period reveals political geography in motion.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "eras-early-modern",
+				"slug": "early-modern",
+				"status": "published",
+				"data": {
+					"title": "Early Modern Estates",
+					"excerpt": "Country houses, estate landscapes, and the layering of memory from medieval fortification into modern display.",
+					"span": "c. 1500 CE – 1900 CE",
+					"chronology": 5,
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "The valley in this period blends agriculture, estate architecture, and inherited sacred topography. Bóinne can track how land use shifted while place names and folklore persisted.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"locations": [
+			{
+				"id": "locations-newgrange",
+				"slug": "newgrange",
+				"status": "published",
+				"data": {
+					"title": "Newgrange",
+					"excerpt": "A monumental passage tomb with exceptional megalithic art, aligned to the winter solstice sunrise.",
+					"kind": "Neolithic passage tomb",
+					"county": "County Meath",
+					"latitude": 53.6947,
+					"longitude": -6.475,
+					"position": 1,
+					"visit_url": "https://heritageireland.ie/visit/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Built around 3200 BCE, Newgrange is one of the principal passage tombs in Brú na Bóinne. Its white quartz façade, broad grass-covered mound and carved entrance stone are among the most recognisable features in the Boyne Valley.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "A chamber aligned with the winter sun",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "On mornings around the winter solstice, sunlight passes through a roof-box above the entrance and travels along the passage to the inner chamber. The opening is part of the architecture and can be seen above the entrance.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4s",
+									"text": "Visiting Newgrange",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p5s",
+									"text": "Tours to Newgrange start at the Brú na Bóinne Visitor Centre near Donore. Check Heritage Ireland for access and booking information.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"periods": [
+						"$ref:eras-neolithic",
+						"$ref:eras-early-medieval"
+					]
+				},
+				"taxonomies": {
+					"topic": [
+						"passage-tomb",
+						"winter-solstice",
+						"ritual-landscape"
+					]
+				}
+			},
+			{
+				"id": "locations-knowth",
+				"slug": "knowth",
+				"status": "published",
+				"data": {
+					"title": "Knowth",
+					"excerpt": "A large mound complex with satellite tombs and one of the richest corpora of megalithic carvings in Ireland.",
+					"kind": "Neolithic passage tomb",
+					"county": "County Meath",
+					"latitude": 53.70167,
+					"longitude": -6.49167,
+					"position": 2,
+					"visit_url": "https://heritageireland.ie/visit/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Knowth’s great mound is surrounded by smaller passage tombs. Carvings on the kerbstones include spirals and other designs that make the site an essential part of the Brú na Bóinne World Heritage property.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "A place used across centuries",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "The great mound is prehistoric, and later activity at Knowth illustrates how communities returned to the same high ground. The remains are a reminder that a single monument can tell several histories.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4s",
+									"text": "Visiting Knowth",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p5s",
+									"text": "Check the Brú na Bóinne Visitor Centre for current tours and access before setting out.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"periods": [
+						"$ref:eras-neolithic",
+						"$ref:eras-early-medieval"
+					]
+				},
+				"taxonomies": {
+					"topic": [
+						"passage-tomb",
+						"carvings",
+						"settlement"
+					]
+				}
+			},
+			{
+				"id": "locations-dowth",
+				"slug": "dowth",
+				"status": "published",
+				"data": {
+					"title": "Dowth",
+					"excerpt": "The quieter giant of Brú na Bóinne, with strong horizon drama and major significance in the wider mound complex.",
+					"kind": "Neolithic passage tomb",
+					"county": "County Meath",
+					"latitude": 53.702917,
+					"longitude": -6.44917,
+					"position": 3,
+					"visit_url": "https://heritageireland.ie/visit/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Dowth is one of the three principal passage tombs in Brú na Bóinne. Its grass-covered mound has a quieter presence in the landscape, with views that invite closer attention to the valley’s horizon.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "The valley around the mound",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "Dowth sits east of Newgrange and Knowth. Read the monuments together to see how prominent mounds occupy different positions in the bend of the river.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4s",
+									"text": "Visiting Dowth",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p5s",
+									"text": "Consult Heritage Ireland for current access information.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"periods": [
+						"$ref:eras-neolithic",
+						"$ref:eras-bronze-age",
+						"$ref:eras-early-medieval"
+					]
+				},
+				"taxonomies": {
+					"topic": [
+						"passage-tomb",
+						"horizon",
+						"folklore"
+					]
+				}
+			},
+			{
+				"id": "locations-slane-castle",
+				"slug": "slane-castle",
+				"status": "published",
+				"data": {
+					"title": "Slane Castle",
+					"excerpt": "An estate and fortified landscape overlooking the Boyne routeways, layered with medieval and early modern history.",
+					"kind": "Castle and estate",
+					"county": "County Meath",
+					"latitude": 53.709692,
+					"longitude": -6.56049,
+					"position": 4,
+					"visit_url": "https://www.slanecastle.ie/",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Slane Castle stands above the Boyne west of the passage tombs. The estate adds a later chapter to the valley’s history, when country houses and designed landscapes reshaped the river corridor.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "Reading the river crossing",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "The castle’s elevated setting puts the river and nearby routes in view. Look at the wider landscape alongside the building to understand its place in the valley.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4s",
+									"text": "Visiting Slane Castle",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p5s",
+									"text": "See the castle’s website for current opening and tour details.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"periods": [
+						"$ref:eras-norman-medieval",
+						"$ref:eras-early-modern"
+					]
+				},
+				"taxonomies": {
+					"topic": [
+						"castle",
+						"estate",
+						"battle-of-the-boyne-context"
+					]
+				}
+			}
+		],
+		"notes": [
+			{
+				"id": "notes-dowth-evening-horizon",
+				"slug": "dowth-evening-horizon",
+				"status": "published",
+				"data": {
+					"title": "Dowth Evening Horizon Sketch",
+					"excerpt": "Horizon sketching session to capture sunset direction, ridge breaks, and atmospheric conditions.",
+					"entry_date": "2026-02-03",
+					"kind": "Landscape",
+					"place": "$ref:locations-dowth",
+					"periods": [
+						"$ref:eras-neolithic",
+						"$ref:eras-bronze-age"
+					],
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Dowth is ideal for repeated horizon studies.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "Conditions today:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "low cloud but clear western breaks near sunset",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4s",
+									"text": "moderate wind from southwest",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p5s",
+									"text": "visibility improved in final twenty minutes",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p6s",
+									"text": "Add photo compass overlays in next revision.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-heading",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-heading-text",
+									"text": "Related field notes",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-0",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [
+								{
+									"_key": "related-0-link",
+									"_type": "link",
+									"href": "/notes/newgrange-solstice-alignment/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-0-span",
+									"text": "First Pass on Newgrange Solstice Axis",
+									"marks": [
+										"related-0-link"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "notes-knowth-kerbstone-patterns",
+				"slug": "knowth-kerbstone-patterns",
+				"status": "published",
+				"data": {
+					"title": "Kerbstone Pattern Survey at Knowth",
+					"excerpt": "Documented recurring motifs and weathering contrast between exposed and sheltered surfaces.",
+					"entry_date": "2026-01-22",
+					"kind": "Artefact",
+					"place": "$ref:locations-knowth",
+					"periods": [
+						"$ref:eras-neolithic",
+						"$ref:eras-early-medieval"
+					],
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "This note is a starter for a future carving index.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "Useful structure for upcoming visits:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "carving ID",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4s",
+									"text": "condition grade",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p5s",
+									"text": "orientation",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p6",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p6s",
+									"text": "potential visual pairing with nearby stones",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p7",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p7s",
+									"text": "Also worth noting the later reoccupation signals around the mound perimeter.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-heading",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-heading-text",
+									"text": "Related field notes",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-0",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [
+								{
+									"_key": "related-0-link",
+									"_type": "link",
+									"href": "/notes/newgrange-solstice-alignment/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-0-span",
+									"text": "First Pass on Newgrange Solstice Axis",
+									"marks": [
+										"related-0-link"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "notes-newgrange-solstice-alignment",
+				"slug": "newgrange-solstice-alignment",
+				"status": "published",
+				"data": {
+					"title": "First Pass on Newgrange Solstice Axis",
+					"excerpt": "Quick field notes on passage orientation, sun angle references, and nearby sightlines worth returning to.",
+					"entry_date": "2026-01-30",
+					"kind": "Landscape",
+					"place": "$ref:locations-newgrange",
+					"periods": [
+						"$ref:eras-neolithic"
+					],
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Visited in low winter light to map visual approach rather than monument interior detail.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "Initial observations:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "Main mound profile remains dominant from lower approach points.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4s",
+									"text": "Solstice narrative should be logged with strict distinction between measured data and interpretive commentary.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p5s",
+									"text": "Need a repeat visit in overcast morning conditions.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p6s",
+									"text": "Next step: compare visibility from Knowth approach route.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-heading",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-heading-text",
+									"text": "Related field notes",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-0",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [
+								{
+									"_key": "related-0-link",
+									"_type": "link",
+									"href": "/notes/dowth-evening-horizon/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-0-span",
+									"text": "Dowth Evening Horizon Sketch",
+									"marks": [
+										"related-0-link"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-1",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [
+								{
+									"_key": "related-1-link",
+									"_type": "link",
+									"href": "/notes/river-corridor-between-sites/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-1-span",
+									"text": "River Corridor Between Newgrange, Knowth, and Dowth",
+									"marks": [
+										"related-1-link"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "notes-river-corridor-between-sites",
+				"slug": "river-corridor-between-sites",
+				"status": "published",
+				"data": {
+					"title": "River Corridor Between Newgrange, Knowth, and Dowth",
+					"excerpt": "A connective note linking movement along the Boyne to monument visibility and settlement continuity.",
+					"entry_date": "2026-02-05",
+					"kind": "Event",
+					"place": "$ref:locations-knowth",
+					"periods": [
+						"$ref:eras-neolithic",
+						"$ref:eras-early-medieval",
+						"$ref:eras-norman-medieval"
+					],
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "This is a cross-site entry and should become a model template for connected thinking.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "Core hypothesis: the river is the index of continuity. Monument clusters, medieval control points, and estate landscapes all read differently when plotted as one corridor.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-heading",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-heading-text",
+									"text": "Related field notes",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-0",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [
+								{
+									"_key": "related-0-link",
+									"_type": "link",
+									"href": "/notes/dowth-evening-horizon/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-0-span",
+									"text": "Dowth Evening Horizon Sketch",
+									"marks": [
+										"related-0-link"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-1",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [
+								{
+									"_key": "related-1-link",
+									"_type": "link",
+									"href": "/notes/slane-castle-defensive-lines/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-1-span",
+									"text": "Slane Castle and Defensive Lines",
+									"marks": [
+										"related-1-link"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "notes-slane-castle-defensive-lines",
+				"slug": "slane-castle-defensive-lines",
+				"status": "published",
+				"data": {
+					"title": "Slane Castle and Defensive Lines",
+					"excerpt": "Walking notes on elevated viewpoints and how route control appears in the broader valley context.",
+					"entry_date": "2026-01-11",
+					"kind": "Ruin",
+					"place": "$ref:locations-slane-castle",
+					"periods": [
+						"$ref:eras-norman-medieval",
+						"$ref:eras-early-modern"
+					],
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "The castle setting makes strategic sense when considered with river crossings and approach roads.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "For future mapping:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p3",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p3s",
+									"text": "mark viewpoints with GPS points",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p4",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p4s",
+									"text": "correlate with medieval route references",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p5",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p5s",
+									"text": "tie observations to Boyne campaign narratives separately from estate-era design",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-heading",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-heading-text",
+									"text": "Related field notes",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "related-0",
+							"style": "normal",
+							"listItem": "bullet",
+							"level": 1,
+							"markDefs": [
+								{
+									"_key": "related-0-link",
+									"_type": "link",
+									"href": "/notes/river-corridor-between-sites/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "related-0-span",
+									"text": "River Corridor Between Newgrange, Knowth, and Dowth",
+									"marks": [
+										"related-0-link"
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,32 @@
+---
+import type { ContentEntry } from "emdash";
+import type { Note } from "../../emdash-env";
+import Photo from "./Photo.astro";
+import JournalMeta from "./JournalMeta.astro";
+import { fallbackPhoto } from "../utils/photos";
+import { entryPath, journalEntryDate } from "../utils/site";
+
+interface Props {
+	entries: ContentEntry<Note>[];
+	variant?: "cards" | "headlines";
+}
+const { entries, variant = "cards" } = Astro.props;
+---
+<div class:list={["journal-list", `journal-list--${variant}`]}>
+	{entries.map(({ id, data }) => {
+		const fallback = fallbackPhoto(id);
+		const showImage = variant === "cards" && (data.featured_image?.src || fallback);
+		return (
+			<article class="journal-card">
+				<a href={entryPath("notes", id)}>
+					{showImage && <div class="journal-photo"><Photo image={data.featured_image} {fallback} sizes="(max-width: 580px) 100vw, (max-width: 900px) 50vw, 390px" decorative /></div>}
+					<div class="journal-card-copy">
+						<JournalMeta kind={data.kind} date={journalEntryDate(data)} />
+						{variant === "cards" ? <h2>{data.title}</h2> : <h3>{data.title}</h3>}
+						{variant === "cards" && data.excerpt && <p class="journal-excerpt">{data.excerpt}</p>}
+					</div>
+				</a>
+			</article>
+		);
+	})}
+</div>

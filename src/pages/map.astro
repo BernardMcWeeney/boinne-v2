@@ -1,0 +1,64 @@
+---
+import { getEmDashEntry } from "emdash";
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { allEntries, comparePosition, entryMetadata, entryPath, productionOrigin } from "../utils/site";
+
+const [{ entry: page }, entries] = await Promise.all([getEmDashEntry("pages", "map"), allEntries("locations")]);
+const title = "Map of the Boyne Valley";
+const description = "Find the passage tombs and castles featured in Bóinne on an interactive map of County Meath.";
+const metadata = page ? entryMetadata(page, "pages", Astro.site?.origin ?? productionOrigin) : { title, description };
+const locations = entries.sort(comparePosition).flatMap(({ id, data }) => data.latitude == null || data.longitude == null ? [] : [{
+	id, title: data.title, latitude: data.latitude, longitude: data.longitude, href: entryPath("locations", id),
+}]);
+const active = Astro.url.searchParams.get("place");
+---
+<Base {...metadata}>
+	<PageIntro {page} {title} {description} />
+	<section class="section wrap map-shell" aria-labelledby="map-locations">
+		<aside>
+			<h2 id="map-locations">Places on the map</h2>
+			<ol>{locations.map((location) => <li><a href={location.href}>{location.title}</a></li>)}</ol>
+		</aside>
+		<div id="valley-map" class="map-canvas" data-locations={JSON.stringify(locations)} data-active={active} aria-label="Interactive map of the Boyne Valley" role="region" hidden></div>
+	</section>
+</Base>
+<script>
+	import "leaflet/dist/leaflet.css";
+	import { divIcon, latLngBounds, map, marker, tileLayer } from "leaflet";
+
+	interface Point { id: string; title: string; latitude: number; longitude: number; href: string }
+	const canvas = document.querySelector<HTMLElement>("#valley-map");
+	if (canvas) {
+		const points: Point[] = JSON.parse(canvas.dataset.locations || "[]");
+		canvas.hidden = false;
+		const atlas = map(canvas, { scrollWheelZoom: false }).setView([53.704, -6.48], 13);
+		tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+			maxZoom: 19,
+			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+		}).addTo(atlas);
+		const icon = divIcon({ className: "map-marker", iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -8] });
+		const markers = points.map((point) => {
+			const popup = document.createElement("div");
+			popup.className = "map-popup";
+			const name = document.createElement("strong");
+			name.textContent = point.title;
+			const link = document.createElement("a");
+			link.href = point.href;
+			link.textContent = "Read the location guide";
+			popup.appendChild(name);
+			popup.appendChild(document.createElement("br"));
+			popup.appendChild(link);
+			const pin = marker([point.latitude, point.longitude], { title: point.title, icon }).addTo(atlas).bindPopup(popup);
+			pin.getElement()?.setAttribute("aria-label", point.title);
+			return { id: point.id, pin };
+		});
+		const selected = markers.find(({ id }) => id === canvas.dataset.active)?.pin;
+		if (selected) {
+			atlas.setView(selected.getLatLng(), 15);
+			selected.openPopup();
+		} else if (markers.length) {
+			atlas.fitBounds(latLngBounds(markers.map(({ pin }) => pin.getLatLng())), { padding: [32, 32], maxZoom: 15 });
+		}
+	}
+</script>

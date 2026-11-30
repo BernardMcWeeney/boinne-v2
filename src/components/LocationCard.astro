@@ -1,0 +1,23 @@
+---
+import type { ContentEntry } from "emdash";
+import type { Location } from "../../emdash-env";
+import Photo from "./Photo.astro";
+import { fallbackPhoto } from "../utils/photos";
+import { entryPath } from "../utils/site";
+
+interface Props { entry: ContentEntry<Location> }
+const { entry } = Astro.props;
+const fallback = fallbackPhoto(entry.id);
+---
+<article class="location-card">
+	<a class="location-card-link" href={entryPath("locations", entry.id)}>
+		<div class="card-photo">
+			<Photo image={entry.data.featured_image} {fallback} sizes="(max-width: 580px) 100vw, (max-width: 920px) 50vw, 300px" decorative />
+		</div>
+		<div class="location-card-copy">
+			{entry.data.kind && <p class="eyebrow">{entry.data.kind}</p>}
+			<h3>{entry.data.title}</h3>
+			{entry.data.excerpt && <p>{entry.data.excerpt}</p>}
+		</div>
+	</a>
+</article>

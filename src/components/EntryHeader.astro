@@ -1,0 +1,29 @@
+---
+import type { ContentEntry, MediaValue } from "emdash";
+import Crumbs from "./Crumbs.astro";
+import Photo from "./Photo.astro";
+import type { Photo as Fallback } from "../utils/photos";
+
+interface Props {
+	entry: Pick<ContentEntry<{ title: string; excerpt?: string | null; featured_image?: MediaValue | null }>, "data" | "edit">;
+	crumbs: Array<{ label: string; href: string }>;
+	fallback?: Fallback;
+}
+const { entry, crumbs, fallback } = Astro.props;
+const hasPhoto = !!(entry.data.featured_image?.src || fallback);
+---
+<header class="entry-header dark">
+	<div class="wrap">
+		<Crumbs items={crumbs} current={entry.data.title} />
+		<div class:list={["entry-heading", { "entry-heading-photo": hasPhoto || Astro.locals.user }]}>
+			<div>
+				<slot />
+				<h1 {...entry.edit.title}>{entry.data.title}</h1>
+				{(entry.data.excerpt || Astro.locals.user) && <p class="intro-lede" {...entry.edit.excerpt}>{entry.data.excerpt}</p>}
+			</div>
+			{(hasPhoto || Astro.locals.user) && <div class="entry-photo" {...entry.edit.featured_image}>
+				<Photo image={entry.data.featured_image} {fallback} priority />
+			</div>}
+		</div>
+	</div>
+</header>

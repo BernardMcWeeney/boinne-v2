@@ -1,0 +1,23 @@
+---
+import { formatJournalDate, journalTopicPath } from "../utils/site";
+
+interface Props {
+	kind?: string;
+	date?: string;
+	linkTopic?: boolean;
+	topicEdit?: Record<string, string>;
+}
+const { kind, date, linkTopic, topicEdit } = Astro.props;
+const label = kind?.trim();
+const formatted = formatJournalDate(date);
+---
+{(label || formatted || topicEdit) && (
+	<p class="journal-meta">
+		{linkTopic && label ? (
+			<span class="journal-topic" {...topicEdit}><a href={journalTopicPath(label)}>{label}</a></span>
+		) : (label || topicEdit) && (
+			<span class="journal-topic" {...topicEdit}>{label}</span>
+		)}
+		{formatted && <time datetime={date}>{formatted}</time>}
+	</p>
+)}

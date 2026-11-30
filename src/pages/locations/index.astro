@@ -1,0 +1,19 @@
+---
+import { getEmDashEntry } from "emdash";
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import LocationCard from "../../components/LocationCard.astro";
+import { allEntries, comparePosition, entryMetadata, productionOrigin } from "../../utils/site";
+
+const [{ entry: page }, entries] = await Promise.all([getEmDashEntry("pages", "locations"), allEntries("locations")]);
+const title = "Boyne Valley locations";
+const description = "Explore Newgrange, Knowth, Dowth and Slane Castle in County Meath.";
+const metadata = page ? entryMetadata(page, "pages", Astro.site?.origin ?? productionOrigin) : { title, description };
+---
+<Base {...metadata}>
+	<PageIntro {page} {title} {description} />
+	<section class="section wrap" aria-label="Locations">
+		<div class="section-header"><h2>Places in the valley</h2><a class="text-link" href="/map/">View on the map</a></div>
+		<div class="locations-grid">{entries.sort(comparePosition).map((entry) => <LocationCard {entry} />)}</div>
+	</section>
+</Base>

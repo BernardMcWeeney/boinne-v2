@@ -1,0 +1,40 @@
+---
+import "../../styles/editorial.css";
+import { getEmDashEntry } from "emdash";
+import Base from "../../layouts/Base.astro";
+import JournalList from "../../components/JournalList.astro";
+import { allEntries, compareJournalDates, entryMetadata, journalTopicPath, productionOrigin } from "../../utils/site";
+
+const [{ entry: page }, entries] = await Promise.all([getEmDashEntry("pages", "notes"), allEntries("notes")]);
+const title = "Boyne Valley field journal";
+const description = "Field observations about monuments, landscapes and history in the Boyne Valley.";
+const metadata = page ? entryMetadata(page, "pages", Astro.site?.origin ?? productionOrigin) : { title, description };
+const topicKey = (name: string) => name.trim().toLocaleLowerCase("en-IE");
+const topics = new Map<string, string>();
+for (const { data } of entries) {
+	const label = data.kind?.trim();
+	if (label && !topics.has(topicKey(label))) topics.set(topicKey(label), label);
+}
+const selected = topics.get(topicKey(Astro.url.searchParams.get("topic") ?? ""));
+const visibleEntries = selected ? entries.filter(({ data }) => topicKey(data.kind ?? "") === topicKey(selected)) : entries;
+---
+<Base {...metadata}>
+	<header class="wrap archive-masthead">
+		{page?.data.eyebrow && <p class="edition" {...page.edit.eyebrow}>{page.data.eyebrow}</p>}
+		<h1 {...page?.edit.title}>{page?.data.title || title}</h1>
+		<p {...page?.edit.excerpt}>{page?.data.excerpt || description}</p>
+	</header>
+	<section class="wrap archive-list" aria-label="Journal entries">
+		{topics.size > 0 && (
+			<nav class="journal-filters" aria-label="Filter journal by topic">
+				<ul>
+					<li><a href="/notes/" aria-current={!selected ? "true" : undefined}>All stories</a></li>
+					{Array.from(topics.values()).sort((a, b) => a.localeCompare(b, "en-IE")).map((topic) => (
+						<li><a href={journalTopicPath(topic)} aria-current={topic === selected ? "true" : undefined}>{topic}</a></li>
+					))}
+				</ul>
+			</nav>
+		)}
+		{visibleEntries.length > 0 ? <JournalList entries={visibleEntries.sort(compareJournalDates)} /> : <p>There are no published journal entries yet.</p>}
+	</section>
+</Base>

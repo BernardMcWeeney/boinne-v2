@@ -1,0 +1,27 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "boinne-v2",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-11-27",
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [{ "binding": "DB", "database_name": "boinne-v2" }],
+	"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "boinne-v2-media" }],
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	"send_email": [
+		{ "name": "EMAIL" },
+		{ "name": "CONTACT_EMAIL", "allowed_sender_addresses": ["cms@mail.boinne.ie"] },
+	],
+	"ratelimits": [
+		{ "name": "CONTACT_LIMIT", "namespace_id": "1001", "simple": { "limit": 4, "period": 60 } },
+	],
+	"vars": {
+		"CONTACT_FROM": "cms@mail.boinne.ie",
+	},
+	"triggers": { "crons": ["* * * * *"] },
+	"observability": { "enabled": true, "head_sampling_rate": 0.1 },
+}

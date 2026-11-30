@@ -1,0 +1,45 @@
+---
+import { getEmDashEntry } from "emdash";
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { sendContact } from "../utils/contact";
+import { entryMetadata, productionOrigin } from "../utils/site";
+
+Astro.response.headers.set("Cache-Control", "no-store");
+const result = Astro.request.method === "POST" ? await sendContact(Astro.request, Astro.url.origin) : undefined;
+if (result?.status === 303) return Astro.redirect("/contact/?sent=1", 303);
+if (result) Astro.response.status = result.status;
+if (result?.retryAfter) Astro.response.headers.set("Retry-After", result.retryAfter);
+const sent = Astro.request.method === "GET" && Astro.url.searchParams.get("sent") === "1";
+const { entry: page } = await getEmDashEntry("pages", "contact");
+const title = "Contact Bóinne";
+const description = "Suggest a correction, share a source or send a story about the Boyne Valley.";
+const metadata = page ? entryMetadata(page, "pages", Astro.site?.origin ?? productionOrigin) : { title, description };
+---
+<Base {...metadata}>
+	<PageIntro {page} {title} {description} />
+	<section class="section reading-width">
+		{sent && <p class="form-message" role="status">Thanks for writing. Your message was sent.</p>}
+		{result?.error && <p class="form-message" role="alert">{result.error}</p>}
+		<form method="post" action="/contact/" class="contact-form">
+			<div>
+				<label for="contact-name">Name</label>
+				<input id="contact-name" name="name" autocomplete="name" maxlength="100" value={result?.fields?.name} required />
+			</div>
+			<div>
+				<label for="contact-email">Email</label>
+				<input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" value={result?.fields?.email} required />
+			</div>
+			<div>
+				<label for="contact-message">Message</label>
+				<textarea id="contact-message" name="message" minlength="10" maxlength="3000" required>{result?.fields?.message}</textarea>
+			</div>
+			<div class="trap" aria-hidden="true">
+				<label for="contact-website">Leave blank</label>
+				<input id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+			</div>
+			<p>Your details are used to reply to your message. <a href="/privacy/">Read the privacy notice.</a></p>
+			<button class="button button-ink" type="submit">Send message</button>
+		</form>
+	</section>
+</Base>

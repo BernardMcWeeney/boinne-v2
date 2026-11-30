@@ -1,0 +1,103 @@
+---
+import "../styles/editorial.css";
+import { getEmDashEntry } from "emdash";
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import LocationCard from "../components/LocationCard.astro";
+import JournalList from "../components/JournalList.astro";
+import JournalMeta from "../components/JournalMeta.astro";
+import { allEntries, compareChronology, compareJournalDates, comparePosition, entryMetadata, entryPath, journalEntryDate, productionOrigin } from "../utils/site";
+import { fallbackPhoto, photos } from "../utils/photos";
+
+const [{ entry: home, cacheHint }, locations, eras, notes] = await Promise.all([
+	getEmDashEntry("pages", "home"),
+	allEntries("locations"),
+	allEntries("eras"),
+	allEntries("notes"),
+]);
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const origin = Astro.site?.origin ?? productionOrigin;
+const title = home?.data.title || "The Boyne Valley,";
+const emphasis = home?.data.emphasis ?? "through time.";
+const excerpt = home?.data.excerpt || "From Neolithic passage tombs to riverside castles, follow five thousand years of history through the landscape of County Meath.";
+const metadata = home ? entryMetadata(home, "pages", origin, home.data.featured_image?.src) : {
+	title: "Boyne Valley History: Newgrange, Knowth & Dowth", description: excerpt,
+};
+const [featured, ...recent] = notes.sort(compareJournalDates);
+const featureImage = featured && fallbackPhoto(featured.id);
+const featurePath = featured && entryPath("notes", featured.id);
+---
+<Base {...metadata}>
+	<header class="wrap publication-masthead">
+		<div>
+			<p class="edition">History and archaeology <span>County Meath, Ireland</span></p>
+			<h1><span {...home?.edit.title}>{title}</span>{" "}{(emphasis || Astro.locals.user) && <em {...home?.edit.emphasis}>{emphasis}</em>}</h1>
+		</div>
+		<div class="publication-intro">
+			<p {...home?.edit.excerpt}>{excerpt}</p>
+			<a class="text-link" href="/notes/">Explore the journal</a>
+		</div>
+	</header>
+
+	{featured && (
+		<div class="wrap front-page-grid">
+			<article class="front-feature">
+				<a class="front-story" href={featurePath}>
+					{(featured.data.featured_image?.src || featureImage) && (
+						<div class="front-photo">
+							<Photo image={featured.data.featured_image} fallback={featureImage} priority sizes="(max-width: 830px) calc(100vw - 2.7rem), (max-width: 1430px) 59vw, 825px" decorative />
+							<span class="front-label">Featured story</span>
+						</div>
+					)}
+					<div class="front-story-copy">
+						<JournalMeta kind={featured.data.kind} date={journalEntryDate(featured.data)} />
+						<h2>{featured.data.title}</h2>
+						{featured.data.excerpt && <p class="journal-excerpt">{featured.data.excerpt}</p>}
+					</div>
+				</a>
+			</article>
+
+			<section class="front-recent" aria-labelledby="latest-heading">
+				<h2 id="latest-heading" {...home?.edit.journal_heading}>{home?.data.journal_heading || "From the field journal."}</h2>
+				{recent.length > 0 && <JournalList entries={recent.slice(0, 3)} variant="headlines" />}
+				<a class="text-link" href="/notes/">All journal entries</a>
+			</section>
+		</div>
+	)}
+
+	<section class="valley-section">
+		<div class="wrap">
+			<div class="section-header">
+				<h2 {...home?.edit.locations_heading}>{home?.data.locations_heading || "The places that remain."}</h2>
+				<a class="text-link" href="/locations/">All locations</a>
+			</div>
+			<div class="locations-grid">
+				{locations.sort(comparePosition).slice(0, 4).map((entry) => <LocationCard {entry} />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="dark valley-atlas">
+		<div class="wrap valley-atlas-inner">
+			<figure class="atlas-figure">
+				<div class="atlas-photo" {...home?.edit.featured_image}>
+					<Photo image={home?.data.featured_image} fallback={photos.newgrange} sizes="(max-width: 780px) 100vw, 45vw" />
+				</div>
+				<figcaption {...home?.edit.image_caption}>{home?.data.image_caption || "Newgrange, Brú na Bóinne"}</figcaption>
+			</figure>
+			<div class="atlas-copy">
+				<p class="eyebrow" {...home?.edit.eyebrow}>{home?.data.eyebrow || "The Boyne Valley atlas"}</p>
+				<h2 {...home?.edit.eras_heading}>{home?.data.eras_heading || "Through the ages."}</h2>
+				{eras.length > 0 && (
+					<ul class="period-links">
+						{eras.sort(compareChronology).slice(0, 5).map(({ id, data }) => <li><a href={entryPath("eras", id)}>{data.title}</a></li>)}
+					</ul>
+				)}
+				<div class="atlas-links">
+					<a class="text-link" href="/eras/">Full timeline</a>
+					<a class="text-link" href="/map/">Open the map</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>
