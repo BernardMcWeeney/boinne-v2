@@ -117,6 +117,9 @@ a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visibl
 .site-footer li { margin-block: .38rem; }
 .site-footer li a { font-size: .9rem; text-decoration: none; }
 .site-footer a:hover { color: var(--gold); }
+.footer-brand .footer-credit { color: rgb(255 255 255 / 40%); font-size: .875rem; line-height: 1.25rem; }
+.footer-credit a { transition: color .15s ease; }
+.footer-credit a:hover { color: #fff; }
 
 .page-intro,.entry-header { background: var(--forest); padding-block: clamp(2.7rem,6vw,5.5rem); }
 .page-intro h1 { max-width: 18ch; margin-block: .5rem .85rem; }
